@@ -1,16 +1,20 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
+const buscarChamados = async () => {
+  const resposta = await axios.get(
+    "http://localhost:3001/chamados"
+  );
+
+  return resposta.data;
+};
+
 function App() {
   const [titulo, setTitulo] = useState("");
   const [chamados, setChamados] = useState([]);
 
   const carregarChamados = async () => {
-    const resposta = await axios.get(
-      "http://localhost:3001/chamados"
-    );
-
-    setChamados(resposta.data);
+    setChamados(await buscarChamados());
   };
 
   const criarChamado = async () => {
@@ -28,7 +32,7 @@ function App() {
   };
 
   useEffect(() => {
-    carregarChamados();
+    buscarChamados().then(setChamados);
   }, []);
 
   return (
